@@ -1,0 +1,129 @@
+:root{
+  --blue:#4453f4;
+  --blue-dark:#2f3ed6;
+  --blue-tint:#eceeff;
+  --text:#15161a;
+  --muted:#6b7076;
+  --bg:#f4f5f7;
+  --border:#e7e8eb;
+  --danger:#c23434;
+  --danger-tint:#fde6e6;
+  --success:#1a8a5f;
+  --success-tint:#eaf6f0;
+  --warning:#b8620b;
+  --warning-tint:#fdead9;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:16px;
+}
+a{text-decoration:none; color:inherit; cursor:pointer;}
+
+.nav{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  padding:18px 48px; background:linear-gradient(#fcfcfd, #f7f8fa);
+  border-bottom:1px solid var(--border);
+}
+.nav .brand{
+  display:flex; align-items:center; gap:10px; font-size:21px; font-weight:800;
+  justify-self:start;
+}
+.nav .brand .tag{
+  font-size:12px; font-weight:800; color:var(--blue); background:var(--blue-tint);
+  padding:3px 8px; border-radius:5px;
+}
+.nav .menu{display:flex; gap:34px; justify-self:center;}
+.nav .menu a{font-size:17px; font-weight:700; color:var(--muted); padding-bottom:5px; border-bottom:2px solid transparent; white-space:nowrap;}
+.nav .menu a.active{color:var(--text); border-color:var(--blue);}
+.nav .logout{justify-self:end; font-size:16px; font-weight:600; color:var(--muted); background:none; border:none;}
+
+main{padding:44px 56px 90px; max-width:1400px; margin:0 auto;}
+.card{
+  background:#fff; border:1px solid var(--border); border-radius:16px; padding:32px 36px;
+  box-shadow:0 10px 30px rgba(20,25,40,.04);
+}
+button{ cursor:pointer; font-family:inherit; }
+.pagination-btn{ min-width:38px; height:38px; border-radius:8px; border:1.5px solid var(--border); background:#fff; font-size:15px; }
+table{ font-size:16px; }
+input, select, textarea{ font-size:16px !important; font-family:inherit; }
+
+/* ---------------- 토스트 알림 ---------------- */
+.toast-container{
+  position:fixed; top:32px; left:50%; transform:translateX(-50%); z-index:9999;
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  max-width:420px;
+}
+.toast{
+  min-width:320px; max-width:420px;
+  padding:18px 24px;
+  font-size:16px; font-weight:700; line-height:1.5;
+  border-radius:12px;
+  color:#fff;
+  box-shadow:0 12px 32px rgba(20,25,40,.18);
+  cursor:pointer;
+  animation:toast-in .22s ease-out;
+}
+@keyframes toast-in{
+  from{ opacity:0; transform:translateY(-10px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+.toast-info{ background:var(--blue); }
+.toast-success{ background:var(--success); }
+.toast-danger{ background:var(--danger); }
+
+/* ---------------- 공용 확인 모달 ---------------- */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(15,16,20,.45);
+  display:flex; align-items:center; justify-content:center; z-index:9998;
+  padding:20px;
+}
+.modal-box{
+  background:#fff; border-radius:16px; padding:32px 32px 26px;
+  max-width:420px; width:100%;
+  box-shadow:0 24px 60px rgba(0,0,0,.25);
+}
+.modal-title{ font-size:20px; font-weight:800; margin-bottom:12px; }
+.modal-message{ font-size:15px; color:var(--muted); line-height:1.6; white-space:pre-line; }
+.modal-input{
+  width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:9px; font-size:15px;
+}
+.modal-error{ color:var(--danger); font-size:13px; font-weight:700; margin-top:8px; }
+.modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:24px; }
+.modal-btn-cancel{
+  padding:11px 20px; border-radius:9px; border:1.5px solid var(--border); background:#fff;
+  font-weight:700; font-size:15px; color:var(--text);
+}
+.modal-btn-confirm{
+  padding:11px 20px; border-radius:9px; border:none; background:var(--blue); color:#fff;
+  font-weight:700; font-size:15px;
+}
+.modal-btn-danger{
+  padding:11px 20px; border-radius:9px; border:none; background:var(--danger); color:#fff;
+  font-weight:700; font-size:15px;
+}
+
+/* ---------------- 뱃지 ---------------- */
+.badge{ font-size:12px; font-weight:800; padding:4px 11px; border-radius:6px; display:inline-block; }
+.badge-active{ background:var(--success-tint); color:var(--success); }
+.badge-suspended{ background:var(--danger-tint); color:var(--danger); }
+
+/* ---------------- 태스크 보드 ---------------- */
+.task-row{
+  display:grid; grid-template-columns:1fr auto auto auto auto;
+  align-items:center; gap:14px;
+  padding:14px 16px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px;
+}
+.task-status-select{ padding:8px 10px; border-radius:8px; border:1.5px solid var(--border); font-weight:700; font-size:14px; }
+
+/* ---------------- 로그인 화면 입력 오류 ---------------- */
+.field-error{ color:var(--danger); font-size:13px; font-weight:700; margin-top:8px; }
+
+/* ---------------- 활동 로그 타임라인 ---------------- */
+.activity-item{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; border-bottom:1px solid var(--border); cursor:pointer;
+}
+.activity-item:last-child{ border-bottom:none; }
+.activity-item:hover{ background:#fafbfc; }
